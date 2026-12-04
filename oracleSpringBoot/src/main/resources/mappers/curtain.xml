@@ -19,8 +19,9 @@
 	<select id="selectImg" resultType="map">call blindimg0(#{n})</select>
 	<select id="selectLatestImg" resultType="Board">
         select t.nn, t.b, t.t, t.d, t.cn, t.cp, t.blind_n n, t.img0url, t.img1url is not null multiImage
-        from curtain_article t
-		where t.img0url is not null and t.img0url not like 'https://port-0%'
+        from curtain_article t, blind_article src
+        where t.img0url is not null and t.img0url not like 'https://port-0%'
+        and t.blind_n = src.n and src.activate = true and src.img0url not like 'https://port-0%'
 		order by t.n limit #{limit}
 	</select>
     <update id="updateImg0url">update blind_article set img0url = #{portUrl}, updatedTime = now() where n = #{n}</update>
