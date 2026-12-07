@@ -21,4 +21,5 @@ public interface CurtainMapper {
 	List<Board> selectLatestImg(int limit);
 	void updateImg0url(String portUrl, int n);
 	void deactivate(int n);
+	Map<String, byte[]> selectImgMore(int n, int which);
 }

@@ -48,8 +48,8 @@ public class CurtainApi {
 		return mapper.selectChunk(key, offset);
 	}
 	@GetMapping("img/{n}")
-	public ResponseEntity<byte[]> getImg(@PathVariable int n) {
-		byte[] bytes = mapper.selectImg(n).get("img0");
+	public ResponseEntity<byte[]> getImg(@PathVariable int n, Integer which) {
+		byte[] bytes = which == null ? mapper.selectImg(n).get("img0") : (which > -1 && which < 5) ? mapper.selectImgMore(n, which).get("img") : null;
 		return ResponseEntity.ok()
 				.contentType(MediaType.IMAGE_JPEG)
 				.body(bytes);
