@@ -44,7 +44,10 @@ public class Aop {
 	@Before("allPoint()")
 	public void startControl() {
 		System.out.println();
-		logger.info("Control start");
+		String log = "Control start";
+		ServletRequestAttributes attributes = (ServletRequestAttributes) RequestContextHolder.getRequestAttributes();
+		if(attributes != null) log += ": " + attributes.getRequest().getAttribute("req id");
+		logger.info(log);
 	}
 	String getRequesterId(HttpServletRequest req) {
 		String sid = (String) req.getSession().getAttribute("sid");
