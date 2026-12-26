@@ -1,7 +1,9 @@
 package com.comento.oracleSpringBoot.rest.stock;
 
 import com.comento.oracleSpringBoot.dto.stock.Stock;
+import com.comento.oracleSpringBoot.dto.stock.WeeklyGame;
 import com.comento.oracleSpringBoot.mapper.StockMapper;
+import com.comento.oracleSpringBoot.service.StockService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -13,6 +15,8 @@ import java.util.List;
 public class StockApi {
 	@Autowired
 	StockMapper mapper;
+	@Autowired
+	StockService service;
 
 	@GetMapping
 	public List<Stock> get() {
@@ -21,5 +25,9 @@ public class StockApi {
 	@PostMapping
 	public void post(@RequestBody Stock stock) {
 		mapper.insert(stock);
+	}
+	@PostMapping("game")
+	public int postGame(@RequestBody WeeklyGame weeklyGame) {
+		return service.postGame(weeklyGame);
 	}
 }

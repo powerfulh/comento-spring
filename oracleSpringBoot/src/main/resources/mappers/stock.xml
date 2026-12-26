@@ -7,5 +7,8 @@
     <select id="select" resultType="Stock">
         select * from stock
     </select>
+
     <insert id="insert">insert into stock(name, kospi) values(#{name}, #{kospi})</insert>
+    <select id="insertGame" resultType="int">insert into stock_weekly_game(stock, memo) values(#{stock}, #{memo}) returning n</select>
+    <insert id="insertBar">insert into stock_bar(game, i, fire, volume) values(#{game}, #{i}, #{fire}, #{volume})</insert>
 </mapper>

@@ -1,6 +1,8 @@
 package com.comento.oracleSpringBoot.mapper;
 
+import com.comento.oracleSpringBoot.dto.stock.Bar;
 import com.comento.oracleSpringBoot.dto.stock.Stock;
+import com.comento.oracleSpringBoot.dto.stock.WeeklyGame;
 import org.apache.ibatis.annotations.Mapper;
 
 import java.util.List;
@@ -9,4 +11,6 @@ import java.util.List;
 public interface StockMapper {
 	List<Stock> select();
 	void insert(Stock stock);
+	int insertGame(WeeklyGame game);
+	void insertBar(Bar bar);
 }
