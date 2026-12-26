@@ -15,4 +15,6 @@ public class Bar {
 	@ApiModelProperty("매수세, 아니면 매도세")
 	boolean fire;
 	int volume;
+	@ApiModelProperty(readOnly = true)
+	int currentVolume;
 }

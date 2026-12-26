@@ -32,6 +32,12 @@ public class StockApi {
 	}
 	@GetMapping("game")
 	public List<WeeklyGame> getGameList() {
-		return mapper.selectGame();
+		return mapper.selectGameList();
+	}
+	@GetMapping("game/{n}")
+	public WeeklyGame getGameDetail(@PathVariable int n) {
+		WeeklyGame game = mapper.selectGame(n);
+		game.setBarList(mapper.selectAccumulatedVolume(n));
+		return game;
 	}
 }
