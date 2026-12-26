@@ -23,6 +23,6 @@ public class WeeklyGame {
 	}
 	@ApiModelProperty(value = "목록 조회 시 null", readOnly = true)
 	public String getResult() {
-		return (barList == null || barList.isEmpty()) ? null : barList.get(barList.size() - 1).currentVolume > 0 ? "매수" : "매도";
+		return (barList == null || barList.isEmpty()) ? null : barList.get(barList.size() - 1).currentVolume > 0 ? "매도" : "매수";
 	}
 }
