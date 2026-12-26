@@ -30,4 +30,8 @@ public class StockApi {
 	public int postGame(@RequestBody WeeklyGame weeklyGame) {
 		return service.postGame(weeklyGame);
 	}
+	@GetMapping("game")
+	public List<WeeklyGame> getGameList() {
+		return mapper.selectGame();
+	}
 }

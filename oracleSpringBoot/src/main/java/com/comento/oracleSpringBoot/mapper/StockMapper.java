@@ -13,4 +13,5 @@ public interface StockMapper {
 	void insert(Stock stock);
 	int insertGame(WeeklyGame game);
 	void insertBar(Bar bar);
+	List<WeeklyGame> selectGame();
 }

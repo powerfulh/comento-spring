@@ -14,5 +14,6 @@ public class WeeklyGame {
 	@ApiModelProperty(readOnly = true)
 	int n;
 	@Setter
+	@ApiModelProperty("목록 조회 시 null")
 	List<Bar> barList;
 }

@@ -7,6 +7,9 @@
     <select id="select" resultType="Stock">
         select * from stock
     </select>
+    <select id="selectGame" resultType="WeeklyGame">
+        select * from stock_weekly_game t order by t.n desc limit 10
+    </select>
 
     <insert id="insert">insert into stock(name, kospi) values(#{name}, #{kospi})</insert>
     <select id="insertGame" resultType="int">insert into stock_weekly_game(stock, memo) values(#{stock}, #{memo}) returning n</select>
