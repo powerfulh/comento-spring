@@ -32,4 +32,14 @@ public class SwaggerConfig {
 				.paths(PathSelectors.any())
 				.build();
 	}
+	@Bean
+	public Docket stockGroup() {
+		return new Docket(DocumentationType.SWAGGER_2)
+				.groupName("Stock")
+				.select()
+				.apis(RequestHandlerSelectors.basePackage(
+						"com.comento.oracleSpringBoot.rest.stock"))
+				.paths(PathSelectors.any())
+				.build();
+	}
 }
