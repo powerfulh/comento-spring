@@ -8,7 +8,7 @@
         select * from stock
     </select>
     <select id="selectGameList" resultType="WeeklyGame">
-        select * from stock_weekly_game t order by t.n desc limit 10
+        select * from stock_weekly_game t where t.activate order by t.n desc limit 10
     </select>
     <select id="selectGame" resultType="WeeklyGame">
         select * from stock_weekly_game t where t.n = #{n}
@@ -33,4 +33,6 @@
     <insert id="insert">insert into stock(name, kospi) values(#{name}, #{kospi})</insert>
     <select id="insertGame" resultType="int">insert into stock_weekly_game(stock, memo) values(#{stock}, #{memo}) returning n</select>
     <insert id="insertBar">insert into stock_bar(game, i, fire, volume) values(#{game}, #{i}, #{fire}, #{volume})</insert>
+
+    <update id="deactivateGame">update stock_weekly_game set activate = false, updatedTime = now() where n = #{n}</update>
 </mapper>

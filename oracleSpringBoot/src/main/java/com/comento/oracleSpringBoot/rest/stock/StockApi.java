@@ -4,6 +4,7 @@ import com.comento.oracleSpringBoot.dto.stock.Stock;
 import com.comento.oracleSpringBoot.dto.stock.WeeklyGame;
 import com.comento.oracleSpringBoot.mapper.StockMapper;
 import com.comento.oracleSpringBoot.service.StockService;
+import io.swagger.annotations.ApiParam;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -39,5 +40,9 @@ public class StockApi {
 		WeeklyGame game = mapper.selectGame(n);
 		game.setBarList(mapper.selectAccumulatedVolume(n));
 		return game;
+	}
+	@DeleteMapping("game/{n}")
+	public void deleteGame(@PathVariable @ApiParam("WeeklyGame.n") int n) {
+		mapper.deactivateGame(n);
 	}
 }

@@ -16,4 +16,5 @@ public interface StockMapper {
 	List<WeeklyGame> selectGameList();
 	WeeklyGame selectGame(int game);
 	List<Bar> selectAccumulatedVolume(int game);
+	void deactivateGame(int n);
 }
